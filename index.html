@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangani ushla! — web o'yin ustaxonasi</title>
+<link rel="stylesheet" href="ilova.css?v=1">
+</head>
+<body>
+
+<header class="bosh">
+    <div class="logo"><span class="tanga-belgi"></span> Tangani ushla! <small>web o'yin ustaxonasi</small></div>
+    <nav id="qadamlar" class="qadamlar" aria-label="Bosqichlar"></nav>
+    <div class="foydalanuvchi">
+        <span id="talaba"></span>
+        <a href="reyting.php" target="_blank" rel="noopener">Reyting</a>
+        <button id="chiqish" class="kichik" title="Boshqa ism bilan kirish">Chiqish</button>
+    </div>
+</header>
+
+<main class="ish">
+    <section class="chap">
+        <div id="tayyor" class="tayyor" hidden>
+            🎮 O'yiningiz tayyor! Har bir o'yin natijasi reytingga tushadi.
+            <button id="oynash" class="kichik">O'ynash</button>
+        </div>
+        <article id="bosqich" class="bosqich"></article>
+
+        <div class="muharrir-qism">
+            <div class="asboblar">
+                <div class="kod-tablar"></div>
+                <div class="tugmalar">
+                    <button id="tiklash" class="kichik" title="Shu tabning boshlang'ich kodini qaytarish">↺</button>
+                    <button id="ishga" class="ishga" title="Ctrl+Enter — kodni ishga tushirish">▶ Ishga tushirish</button>
+                    <button id="tekshir" class="tekshir">✓ Tekshirish</button>
+                </div>
+            </div>
+            <p id="server-izoh" class="server-izoh" hidden>Bu kod serverda ishlaydi va o'yiningiz yuborgan ochkoni qabul qiladi. Uni faqat o'qish mumkin.</p>
+            <div class="muharrir">
+                <pre id="qatorlar" class="qatorlar" aria-hidden="true"></pre>
+                <textarea id="muharrir" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+            </div>
+        </div>
+    </section>
+
+    <section class="ong">
+        <div class="oyin-tablar">
+            <button data-oyna="oyin" class="faol">O'yin</button>
+            <button data-oyna="tekshiruv">Tekshiruv</button>
+            <button data-oyna="konsol">Konsol <span id="konsol-son" class="nishon" hidden>0</span></button>
+            <button data-oyna="reyting">Reyting</button>
+        </div>
+        <div id="oyna-oyin" class="oyna">
+            <iframe id="oyin" title="O'yin" sandbox="allow-scripts allow-same-origin allow-modals"></iframe>
+        </div>
+        <div id="oyna-tekshiruv" class="oyna matnli" hidden>
+            <div id="natijalar"><p class="kutish">«✓ Tekshirish» tugmasini bosing — natija shu yerda chiqadi.</p></div>
+        </div>
+        <div id="oyna-konsol" class="oyna matnli" hidden>
+            <div id="konsol-royxat" class="konsol"></div>
+        </div>
+        <div id="oyna-reyting" class="oyna matnli" hidden>
+            <div class="reyting-bosh"><h3>Reyting</h3><button id="reyting-yangila" class="kichik">Yangilash</button></div>
+            <div id="reyting-joy"></div>
+        </div>
+    </section>
+</main>
+
+<script src="bosqichlar.js?v=1"></script>
+<script src="ilova.js?v=1"></script>
+</body>
+</html>
